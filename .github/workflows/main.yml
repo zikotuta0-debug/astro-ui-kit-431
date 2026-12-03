@@ -13,6 +13,9 @@ on:
           - windows-2025
           - windows-2022
           - tiny11
+          - ubuntu-xfce
+          - ubuntu-lxqt
+          - ubuntu-mate
           - ubuntu-latest
           - ubuntu-24.04
           - ubuntu-22.04
@@ -31,7 +34,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04' || (github.event.inputs.osChoice || 'windows-2022') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate') && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
     timeout-minutes: 360
 
     steps:
@@ -75,7 +78,7 @@ jobs:
             exit 1
           }
 
-      - name: Menghubungkan ke ThyoCloud Service (Linux / Tiny11)
+      - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11)
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' }}
         shell: bash
         env:
